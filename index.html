@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xtream TV – Privacy Policy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c12;
+      --surface: #0f1118;
+      --surface2: #141720;
+      --border: #1e2232;
+      --accent: #6c63ff;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(108, 99, 255, 0.10);
+      --accent-border: rgba(108, 99, 255, 0.22);
+      --text: #bfc5d6;
+      --muted: #55607a;
+      --heading: #edf0f8;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      font-size: 15.5px;
+      overflow-x: hidden;
+    }
+
+    /* subtle dot grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(108,99,255,0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* top glow */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -280px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 560px;
+      background: radial-gradient(ellipse at center, rgba(108,99,255,0.09) 0%, transparent 68%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px 110px;
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+      animation: fadeDown 0.65s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      border-radius: 100px;
+      padding: 7px 18px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 30px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent2);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(40px, 7vw, 66px);
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 400;
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .tag.live {
+      background: var(--accent-glow);
+      border-color: var(--accent-border);
+      color: var(--accent2);
+    }
+
+    /* ══ QUICK SUMMARY CARDS ══ */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+
+    .sum-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: center;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .sum-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-3px);
+    }
+
+    .sum-card .icon { font-size: 28px; margin-bottom: 10px; }
+
+    .sum-card .label {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .sum-card .desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    /* ══ TOC ══ */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 22px 28px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.5s 0.15s ease both;
+    }
+
+    .toc-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+
+    .toc-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 4px 16px;
+    }
+
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 400;
+      padding: 5px 0;
+      transition: color 0.2s;
+    }
+
+    .toc-list a::before {
+      content: '';
+      width: 5px; height: 5px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.45;
+      flex-shrink: 0;
+      transition: opacity 0.2s;
+    }
+
+    .toc-list a:hover { color: var(--accent2); }
+    .toc-list a:hover::before { opacity: 1; }
+
+    /* ══ SECTION CARDS ══ */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px 34px;
+      margin-bottom: 14px;
+      transition: border-color 0.3s, transform 0.3s;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .section:hover {
+      border-color: rgba(108, 99, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .section:nth-child(1)  { animation-delay: 0.05s; }
+    .section:nth-child(2)  { animation-delay: 0.09s; }
+    .section:nth-child(3)  { animation-delay: 0.13s; }
+    .section:nth-child(4)  { animation-delay: 0.17s; }
+    .section:nth-child(5)  { animation-delay: 0.21s; }
+    .section:nth-child(6)  { animation-delay: 0.25s; }
+    .section:nth-child(7)  { animation-delay: 0.28s; }
+    .section:nth-child(8)  { animation-delay: 0.31s; }
+    .section:nth-child(9)  { animation-delay: 0.34s; }
+    .section:nth-child(10) { animation-delay: 0.37s; }
+    .section:nth-child(11) { animation-delay: 0.40s; }
+    .section:nth-child(12) { animation-delay: 0.43s; }
+
+    .sh {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sh-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent2);
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      border-radius: 7px;
+      padding: 3px 9px;
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
+    .sh-icon { font-size: 22px; flex-shrink: 0; }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--text);
+      font-weight: 400;
+      margin-bottom: 13px;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    strong { color: var(--heading); font-weight: 600; }
+
+    ul {
+      list-style: none;
+      margin: 10px 0 13px;
+    }
+
+    ul li {
+      position: relative;
+      padding: 9px 0 9px 22px;
+      color: var(--text);
+      font-weight: 400;
+      border-bottom: 1px solid rgba(255,255,255,0.028);
+      font-size: 15px;
+    }
+
+    ul li:last-child { border-bottom: none; padding-bottom: 0; }
+    ul li:first-child { padding-top: 0; }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 18px;
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: 0.55;
+    }
+
+    /* info box */
+    .infobox {
+      background: var(--accent-glow);
+      border: 1px solid var(--accent-border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin: 14px 0 4px;
+      font-size: 14px;
+      color: #c4bfff;
+      line-height: 1.65;
+    }
+
+    .infobox strong { color: var(--accent2); }
+
+    a {
+      color: var(--accent2);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(167,139,250,0.3);
+      transition: border-color 0.2s;
+    }
+    a:hover { border-color: var(--accent2); }
+
+    /* ══ CONTACT CARD ══ */
+    .contact {
+      background: linear-gradient(135deg, #0f0e1a, #11101d);
+      border: 1px solid var(--accent-border);
+      border-radius: 18px;
+      padding: 40px 36px;
+      margin-top: 36px;
+      text-align: center;
+      animation: fadeUp 0.5s 0.46s ease both;
+    }
+
+    .contact-icon { font-size: 42px; margin-bottom: 14px; }
+
+    .contact h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .contact p { font-size: 15px; margin-bottom: 22px; }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .contact-info a {
+      background: var(--surface2);
+      border: 1px solid var(--border) !important;
+      border-radius: 10px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text) !important;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-info a:hover {
+      border-color: var(--accent-border) !important;
+      color: var(--accent2) !important;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent), #8b83ff);
+      color: white !important;
+      border: none !important;
+      border-radius: 11px;
+      padding: 13px 32px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .contact-btn:hover { opacity: 0.86; transform: translateY(-1px); }
+
+    /* ══ FOOTER ══ */
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+      animation: fadeUp 0.5s 0.5s ease both;
+    }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--heading);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-brand span { color: var(--accent2); }
+
+    footer p { margin-top: 6px; font-weight: 300; }
+
+    .footer-tags {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .footer-tags span {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* ══ ANIMATIONS ══ */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    @media (max-width: 600px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 22px 18px; }
+      .contact { padding: 28px 18px; }
+      .toc-list { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 400px) {
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Xtream TV · Privacy Policy</div>
+    <h1>We respect<br/><span>your privacy.</span></h1>
+    <p class="hero-desc">This policy applies to all mobile applications published by <strong>Xtream TV</strong> on Google Play Store. We keep it simple, honest, and transparent.</p>
+    <div class="meta-row">
+      <div class="tag live">● Effective: January 1, 2025</div>
+      <div class="tag">Last Updated: February 18, 2025</div>
+      <div class="tag">Google Play Store</div>
+    </div>
+  </div>
+
+  <!-- QUICK SUMMARY -->
+  <div class="summary-grid">
+    <div class="sum-card">
+      <div class="icon">🚫</div>
+      <div class="label">No Selling</div>
+      <div class="desc">We never sell your personal data to anyone, ever.</div>
+    </div>
+    <div class="sum-card">
+      <div class="icon">📵</div>
+      <div class="label">Minimal Collection</div>
+      <div class="desc">We only collect what's needed for the app to work.</div>
+    </div>
+    <div class="sum-card">
+      <div class="icon">🔒</div>
+      <div class="label">Your Control</div>
+      <div class="desc">You can delete your data or opt-out at any time.</div>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-label">📑 Contents</div>
+    <div class="toc-list">
+      <a href="#s1">Who We Are</a>
+      <a href="#s2">Scope of This Policy</a>
+      <a href="#s3">Data We Collect</a>
+      <a href="#s4">How We Use Data</a>
+      <a href="#s5">Data Storage & Retention</a>
+      <a href="#s6">Data Sharing</a>
+      <a href="#s7">Third-Party Services</a>
+      <a href="#s8">Data Security</a>
+      <a href="#s9">Your Rights</a>
+      <a href="#s10">Children's Privacy</a>
+      <a href="#s11">Policy Changes</a>
+      <a href="#s12">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- S1 -->
+  <div id="s1" class="section">
+    <div class="sh">
+      <span class="sh-num">01</span>
+      <span class="sh-icon">🏢</span>
+      <h2>Who We Are</h2>
+    </div>
+    <p>We are <strong>Xtream TV</strong> ("Developer," "we," "our," or "us"), an independent mobile application developer publishing applications on the Google Play Store. Our apps span a range of categories including but not limited to media players, IPTV viewers, utilities, entertainment, and productivity tools.</p>
+    <p>This Privacy Policy governs all applications we publish. By installing and using any of our apps, you agree to this policy.</p>
+  </div>
+
+  <!-- S2 -->
+  <div id="s2" class="section">
+    <div class="sh">
+      <span class="sh-num">02</span>
+      <span class="sh-icon">📌</span>
+      <h2>Scope of This Policy</h2>
+    </div>
+    <p>This single Privacy Policy applies universally to <strong>all mobile applications</strong> developed and published by <strong>Xtream TV</strong> on the Google Play Store. This includes apps for:</p>
+    <ul>
+      <li>Media playback and IPTV streaming (e.g., M3U playlist players, live TV apps)</li>
+      <li>Video, audio, and entertainment apps</li>
+      <li>Utility and productivity apps</li>
+      <li>Tools and general-purpose apps</li>
+      <li>Any other current or future apps we publish</li>
+    </ul>
+    <p>Where a specific app has unique privacy considerations, we may supplement this policy with an in-app notice. This policy should be read as the baseline that applies to all of our apps.</p>
+  </div>
+
+  <!-- S3 -->
+  <div id="s3" class="section">
+    <div class="sh">
+      <span class="sh-num">03</span>
+      <span class="sh-icon">📦</span>
+      <h2>Data We Collect</h2>
+    </div>
+    <p>We collect only the minimum data necessary. The exact data collected depends on the app and the features you use:</p>
+
+    <ul>
+      <li><strong>Device Information:</strong> Device model, manufacturer, Android OS version, screen resolution, language, and app version — used for compatibility and bug fixing.</li>
+      <li><strong>Usage & Analytics Data:</strong> Screens visited, features used, session duration, and button interactions — collected anonymously to understand how the app is used.</li>
+      <li><strong>Crash & Error Reports:</strong> Automatically generated logs when the app crashes, including device state and error stack trace — used to fix bugs. No personal data is included.</li>
+      <li><strong>App-Specific User Data (Local Only):</strong> Data you enter within an app (e.g., URLs, playlist links, settings, preferences) is stored locally on your device only. We cannot access it.</li>
+      <li><strong>Network Information:</strong> Connection type (Wi-Fi or mobile data) and general IP address — used only for optimizing content delivery and not stored beyond the active session.</li>
+      <li><strong>Permissions-Based Data:</strong> If an app requests device permissions (camera, microphone, storage, location), it will only access that data when you actively use a feature that requires it. Permission access is always opt-in.</li>
+    </ul>
+
+    <div class="infobox">
+      <strong>What we do NOT collect:</strong> Your name, email address, phone number, payment information, contacts, messages, or any other personally identifiable information — unless you voluntarily provide it when contacting our support.
+    </div>
+  </div>
+
+  <!-- S4 -->
+  <div id="s4" class="section">
+    <div class="sh">
+      <span class="sh-num">04</span>
+      <span class="sh-icon">🔧</span>
+      <h2>How We Use Your Data</h2>
+    </div>
+    <p>Data we collect is used exclusively for the following purposes:</p>
+    <ul>
+      <li><strong>App Operation:</strong> To provide core features and functionality of the app.</li>
+      <li><strong>Performance Optimization:</strong> To detect and fix crashes, improve load times, and enhance stability.</li>
+      <li><strong>User Experience:</strong> To remember your settings, preferences, and in-app configurations between sessions.</li>
+      <li><strong>Product Improvement:</strong> To understand which features are most useful and guide future development decisions using anonymous, aggregated analytics.</li>
+      <li><strong>Support:</strong> If you contact us for help, we use the information you voluntarily share (such as device details or error descriptions) to resolve your issue.</li>
+      <li><strong>Legal Compliance:</strong> To meet our obligations under applicable laws and regulations.</li>
+    </ul>
+    <p>We do <strong>not</strong> use your data for advertising targeting, behavioral profiling, or any commercial purpose beyond operating and improving the app.</p>
+  </div>
+
+  <!-- S5 -->
+  <div id="s5" class="section">
+    <div class="sh">
+      <span class="sh-num">05</span>
+      <span class="sh-icon">🗄️</span>
+      <h2>Data Storage & Retention</h2>
+    </div>
+    <ul>
+      <li><strong>Local Device Storage:</strong> User-generated data (settings, configurations, history, preferences) is stored on your device only and is never uploaded to our servers.</li>
+      <li><strong>Analytics & Crash Data:</strong> Anonymous diagnostic data is retained by third-party analytics services (see Section 7) for up to 14 months, after which it is automatically deleted.</li>
+      <li><strong>Support Communications:</strong> If you email us for support, your messages are retained only as long as necessary to resolve the issue, and no longer than 12 months.</li>
+      <li><strong>Deletion on Uninstall:</strong> All locally stored app data is permanently removed from your device when you uninstall the app.</li>
+    </ul>
+    <p>We do not operate a server-side user database. We do not store personal profiles or accounts associated with you.</p>
+  </div>
+
+  <!-- S6 -->
+  <div id="s6" class="section">
+    <div class="sh">
+      <span class="sh-num">06</span>
+      <span class="sh-icon">🤝</span>
+      <h2>Data Sharing</h2>
+    </div>
+    <p>We do not sell, rent, or trade your information. Data may only be shared in the following strictly limited circumstances:</p>
+    <ul>
+      <li><strong>Analytics Providers:</strong> Anonymized, aggregated usage data with services like Google Firebase Analytics to measure app performance. No personally identifiable information is included.</li>
+      <li><strong>Crash Reporting Services:</strong> Automated error logs (no personal data) with services like Firebase Crashlytics to help us identify and fix technical issues.</li>
+      <li><strong>Legal Obligations:</strong> If required to do so by law, court order, or government request, or to enforce our Terms of Service or protect users' safety.</li>
+      <li><strong>Business Transfer:</strong> In the unlikely event of a merger or acquisition, user data may transfer to the new entity with at least 30 days' prior notice to users.</li>
+    </ul>
+    <div class="infobox">
+      <strong>Third-party content:</strong> Some apps (e.g., media players) connect directly to third-party servers based on URLs or links you provide. Those connections are governed by the third party's own privacy policy — not ours.
+    </div>
+  </div>
+
+  <!-- S7 -->
+  <div id="s7" class="section">
+    <div class="sh">
+      <span class="sh-num">07</span>
+      <span class="sh-icon">🔗</span>
+      <h2>Third-Party Services</h2>
+    </div>
+    <p>Our apps may use the following third-party services, each subject to their own privacy policy:</p>
+    <ul>
+      <li><strong>Google Firebase Analytics:</strong> Anonymous app usage analytics. <a href="https://firebase.google.com/support/privacy" target="_blank">Privacy Policy ↗</a></li>
+      <li><strong>Firebase Crashlytics:</strong> Automated crash and error reporting. <a href="https://firebase.google.com/support/privacy" target="_blank">Privacy Policy ↗</a></li>
+      <li><strong>Google Play Services:</strong> Core Android services including app licensing and update delivery. <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy ↗</a></li>
+      <li><strong>Google AdMob (if applicable):</strong> If a specific app displays ads, AdMob may collect advertising identifiers. You can opt out via your Android device settings under Google → Ads → Opt out of Ads Personalization. <a href="https://policies.google.com/privacy" target="_blank">Privacy Policy ↗</a></li>
+      <li><strong>ExoPlayer / AndroidX Media3:</strong> Open-source media playback library (Google). Collects no data.</li>
+    </ul>
+    <p>Not all services are used in every app. Only services relevant to the app you're using will be active.</p>
+  </div>
+
+  <!-- S8 -->
+  <div id="s8" class="section">
+    <div class="sh">
+      <span class="sh-num">08</span>
+      <span class="sh-icon">🔒</span>
+      <h2>Data Security</h2>
+    </div>
+    <p>We take reasonable and industry-standard measures to protect your data:</p>
+    <ul>
+      <li><strong>Encryption in Transit:</strong> All data sent between the app and external services uses HTTPS/TLS encryption.</li>
+      <li><strong>Local Data Encryption:</strong> Sensitive locally stored data (such as credentials) uses Android's encrypted SharedPreferences or Keystore where applicable.</li>
+      <li><strong>Minimal Data Collection:</strong> The less data we collect, the less there is to protect. We follow a strict data minimization approach.</li>
+      <li><strong>No Central Database:</strong> Since we do not maintain a user database, there is no central server holding your personal information that could be compromised.</li>
+      <li><strong>Regular Updates:</strong> We release app updates to patch security vulnerabilities. We recommend keeping the app updated.</li>
+    </ul>
+    <p>No digital system can guarantee 100% security. We encourage you to protect your device with a screen lock and exercise caution when granting app permissions.</p>
+  </div>
+
+  <!-- S9 -->
+  <div id="s9" class="section">
+    <div class="sh">
+      <span class="sh-num">09</span>
+      <span class="sh-icon">👤</span>
+      <h2>Your Rights & Choices</h2>
+    </div>
+    <p>You have full control over your data. Here's what you can do at any time:</p>
+    <ul>
+      <li><strong>Clear App Data:</strong> Go to Android Settings → Apps → [App Name] → Storage → Clear Data to erase all locally stored data.</li>
+      <li><strong>Revoke Permissions:</strong> Manage camera, microphone, storage, or location access anytime via Android Settings → Apps → [App Name] → Permissions.</li>
+      <li><strong>Opt Out of Analytics:</strong> Many of our apps include a Settings → Privacy toggle to disable anonymous analytics collection.</li>
+      <li><strong>Opt Out of Ad Personalization:</strong> On your Android device, go to Settings → Google → Ads → Opt out of Ads Personalization.</li>
+      <li><strong>Uninstall:</strong> Removing the app permanently deletes all local data immediately.</li>
+      <li><strong>Data Deletion Request:</strong> For any data you voluntarily shared with us (e.g., via support email), contact us at the address below and we will process your deletion request within 30 days.</li>
+    </ul>
+    <p>Users in certain regions (EU/EEA, California, etc.) may have additional rights such as data portability and the right to object to processing. Contact us to exercise these rights.</p>
+  </div>
+
+  <!-- S10 -->
+  <div id="s10" class="section">
+    <div class="sh">
+      <span class="sh-num">10</span>
+      <span class="sh-icon">👶</span>
+      <h2>Children's Privacy</h2>
+    </div>
+    <p>Our applications are intended for users who are at least <strong>13 years old</strong> (or 16 in the European Economic Area). We do not knowingly collect personal information from children under these ages.</p>
+    <p>Some of our apps (particularly media or entertainment apps) may allow access to content not suitable for children, depending on external sources connected by the user. Parents are encouraged to supervise usage and utilize Android's built-in parental controls.</p>
+    <p>If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately at <a href="mailto:privacy@xtreamtv.app">privacy@xtreamtv.app</a> and we will promptly investigate and delete any such information.</p>
+  </div>
+
+  <!-- S11 -->
+  <div id="s11" class="section">
+    <div class="sh">
+      <span class="sh-num">11</span>
+      <span class="sh-icon">📝</span>
+      <h2>Changes to This Policy</h2>
+    </div>
+    <p>We may update this Privacy Policy from time to time as our apps evolve or legal requirements change. When we make significant updates, we will:</p>
+    <ul>
+      <li>Update the "Last Updated" date at the top of this page.</li>
+      <li>Display an in-app notification on the next launch after an update is published.</li>
+      <li>Update the privacy policy URL in the Google Play Store listing for affected apps.</li>
+    </ul>
+    <p>We encourage you to review this policy periodically. Continued use of any of our apps after changes take effect constitutes your acceptance of the updated policy. For major changes that significantly affect your rights, we will seek fresh consent where required by law.</p>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="s12" class="contact">
+    <div class="contact-icon">✉️</div>
+    <h2>Contact Us</h2>
+    <p>Questions, concerns, or a data deletion request? We respond within <strong>2 business days.</strong></p>
+    <div class="contact-info">
+      <a href="mailto:privacy@xtreamtv.app">📧 privacy@xtreamtv.app</a>
+      <a href="https://www.xtreamtv.app" target="_blank">🌐 www.xtreamtv.app</a>
+    </div>
+    <a href="mailto:privacy@xtreamtv.app" class="contact-btn">Get in Touch →</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Xtream<span>TV</span></div>
+    <p>© 2025 Xtream TV. All rights reserved.</p>
+    <p>This policy applies to all applications published by Xtream TV on Google Play Store.</p>
+    <div class="footer-tags">
+      <span>GDPR Aware</span>
+      <span>CCPA Aware</span>
+      <span>COPPA Compliant</span>
+      <span>Google Play Policy Compliant</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
